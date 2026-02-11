@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Main Page{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <h2>What you would like to find on Google?</h2>
+
+    {% if error %}
+    <div class="alert alert-danger" role="alert">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <div class="mb-3">
+        <form action="/search" method="post">
+            <label for="searchingWords" class="form-label">What would you like to find on google?</label>
+            <input required type="text" class="form-control" id="searchingWords" name="search">
+            <button type="submit" class="btn btn-primary">Get file</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

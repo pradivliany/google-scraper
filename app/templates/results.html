@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Results{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Search #{{ search_id }}</h2>
+        <a href="/download/{{ search_id }}" class="btn btn-primary">Download JSON</a>
+    </div>
+
+    {% for item in results %}
+    <div class="mb-4 border-bottom pb-2">
+        <h5 class="mb-1">
+            <a href="{{ item.link }}" target="_blank" class="text-decoration-none">{{ item.title }}</a>
+        </h5>
+
+        <div class="text-success small mb-1">{{ item.link }}</div>
+
+        <p class="mb-1 text-dark">{{ item.snippet }}</p>
+
+        {% if item.date %}
+        <small class="text-muted">{{ item.date }}</small>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <div class="mt-4">
+        <a href="/" class="text-secondary small text-decoration-none">← Back to search</a>
+    </div>
+</div>
+
+{% endblock %}
