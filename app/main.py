@@ -11,8 +11,8 @@ from app.db import Database
 from app.schemas import QueryInput
 from app.scraper import GoogleScraper
 
-templates = Jinja2Templates(directory="app/templates")
-RESULTS_DIR = Path(__file__).parent.parent
+BASE_DIR = Path(__file__).parent.parent
+templates = Jinja2Templates(directory=BASE_DIR / "app" / "templates")
 
 
 @asynccontextmanager
@@ -101,7 +101,7 @@ async def show_scraping_results(request: Request, search_id: str):
 
 @app.get("/download/{search_id}")
 async def download_your_file(search_id: str, background_task: BackgroundTasks):
-    file_path = RESULTS_DIR / f"result_{search_id}.json"
+    file_path = BASE_DIR / f"result_{search_id}.json"
 
     if not file_path.exists():
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not found")
